@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;700;800&amp;family=Cormorant+Garamond:ital,wght@1,300;1,400&amp;family=Poppins:wght@200;300;400&amp;family=Jost:wght@100;200&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#8b7050",
+                        "background-light": "#f7f7f6",
+                        "background-dark": "#1c1916",
+                        "stone": "#d6d3d1",
+                        "ink": "#1a1a1a",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"],
+                        "poppins": ["Poppins", "sans-serif"],
+                        "cormorant": ["Cormorant Garamond", "serif"],
+                        "jost": ["Jost", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>.linen-texture {
+    background-color: #f7f7f6;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuBsvgDrHUmegNGdwE5GAQOGEhWRY5kiHK1mTMoE84YlUIWH0LlKzo59E63RIWEZ1I9LAYZAdGROARXBzoGTluv1CdbDutG6Ze1k6nn1HGWRsKeqx2i-6P6V4esRYsk1MKTPZzyI5iaVLbG0U4uCC5yk6dbBzDCF-Sds77ouywT2lRPfdfOXZk7uC9igh93I-aCIT-0QW3aQMoQps7gf0kGKjAvLSjFkkWD1VgvDmpbEP98qcx_NDY57a8si6h2IBbc_RKvZV5lK4dmO)
+    }
+.letter-spacing-widest {
+    letter-spacing: 0.25em
+    }</style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-ink selection:bg-primary/30">
+<!-- 2. Navigation (Faded in at top) -->
+<header class="fixed top-0 w-full z-50 border-b border-stone/30 bg-background-light/80 backdrop-blur-md px-6 md:px-20 py-6">
+<nav class="max-w-7xl mx-auto flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-2xl">spa</span>
+<h1 class="text-ink font-bold text-xl tracking-tighter uppercase">SOMA SANCTUARY</h1>
+</div>
+<div class="hidden md:flex items-center gap-12 text-[11px] uppercase tracking-[0.2em] font-medium text-ink/70">
+<a class="hover:text-primary transition-colors" href="#">Home</a>
+<a class="hover:text-primary transition-colors" href="#">Product</a>
+<a class="hover:text-primary transition-colors" href="#">Materials</a>
+<a class="hover:text-primary transition-colors" href="#">Craft</a>
+<a class="hover:text-primary transition-colors" href="#">Journal</a>
+<a class="hover:text-primary transition-colors" href="#">Contact</a>
+</div>
+<div class="md:hidden">
+<span class="material-symbols-outlined">menu</span>
+</div>
+</nav>
+</header>
+<!-- 1. Hero Section -->
+<section class="relative h-screen w-full flex items-center justify-center linen-texture overflow-hidden">
+<div class="text-center z-10 px-4">
+<h2 class="text-5xl md:text-8xl font-light text-ink leading-tight tracking-tight">
+<span class="block opacity-90">Made</span>
+<span class="block opacity-90">to be</span>
+<span class="block text-primary italic font-serif">felt.</span>
+</h2>
+<p class="mt-8 text-ink/50 font-jost letter-spacing-widest uppercase text-sm">Atmospheric Sanctuary</p>
+</div>
+<!-- Abstract subtle movement visualization -->
+<div class="absolute inset-0 opacity-20 pointer-events-none">
+<div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-stone/20 rounded-full blur-[150px]"></div>
+</div>
+</section>
+<!-- 3. Editorial Grid -->
+<section class="py-24 md:py-40 px-6 md:px-20 max-w-7xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-start">
+<!-- Left: Tall narrow crop -->
+<div class="md:col-span-5 aspect-[2/3] overflow-hidden rounded-sm border border-stone/20">
+<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-1000" data-alt="Luxury linen bed with soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1YZ_b814KFaeMzfozZM5lhZDY5YsQ4zQrbtKCe8jsMzTmNU5kc5sPdRg5iUuARNFp29C3uuP5KKqFuJQo2wuQXeTMZXiGUt3zr_9jGA7S_CDysd8fGQ0ohiAeoh13WGiI9kYqNxeRBm4eVWUmgvjx-Gsq1hCtBXnYBjthZeKSC4PNphcy4oq74vsjcJnR0L-BEathpak_RItod0-jYmORrBVwZ_l395m9mXlVLmX7CZcqrHZLNsjAjytXZm1fb-hiAZZ0rUGtypew"/>
+</div>
+<!-- Right: Brand story -->
+<div class="md:col-span-7 md:pl-12 flex flex-col justify-center h-full">
+<div class="space-y-8 max-w-lg">
+<p class="font-poppins font-light text-lg leading-relaxed text-ink/80">
+                        At Soma, we believe the bedroom is the last secular sanctuary. It is a space defined not by what we do, but by who we are when the world stops watching.
+                    </p>
+<p class="font-poppins font-light text-lg leading-relaxed text-ink/80">
+                        Our philosophy centers on tactile honesty. Every mattress is hand-tufted using materials that have spent centuries perfecting their purpose in nature. 
+                    </p>
+<blockquote class="py-10 border-y border-stone/20 my-10">
+<p class="font-cormorant italic text-3xl md:text-4xl text-primary leading-tight">
+                            "The finest sleep is found where nature meets intention, and where every fiber serves a ritual of rest."
+                        </p>
+</blockquote>
+<p class="font-poppins font-light text-lg leading-relaxed text-ink/80">
+                        We don't build products; we curate atmospheres. From the organic wool of the Highlands to the hand-tempered steel of our coils, every layer is a silent commitment to your restoration.
+                    </p>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. Layer Science -->
+<section class="py-24 bg-stone/10 border-y border-stone/20">
+<div class="max-w-5xl mx-auto px-6">
+<div class="text-center mb-20">
+<h3 class="text-xs uppercase tracking-[0.4em] text-ink/40 font-jost mb-4">The Architecture of Rest</h3>
+<h2 class="text-3xl font-light">Layer Science</h2>
+</div>
+<div class="flex flex-col gap-4 relative">
+<!-- Wool Layer -->
+<div class="group relative bg-white border border-stone/20 p-8 rounded-sm hover:translate-y-[-8px] transition-all duration-500 cursor-pointer">
+<div class="flex justify-between items-center">
+<div>
+<span class="text-[10px] uppercase tracking-widest text-primary font-bold mb-2 block">Top Layer</span>
+<h4 class="text-xl font-medium">Organic Highland Wool</h4>
+</div>
+<span class="material-symbols-outlined text-stone">add</span>
+</div>
+<p class="mt-4 text-ink/60 font-poppins font-light text-sm max-w-md hidden group-hover:block">Naturally flame-retardant and moisture-wicking, our wool provides a breathable cloud-like surface that regulates temperature year-round.</p>
+</div>
+<!-- Latex Layer -->
+<div class="group relative bg-white border border-stone/20 p-8 rounded-sm hover:translate-y-[-8px] transition-all duration-500 cursor-pointer">
+<div class="flex justify-between items-center">
+<div>
+<span class="text-[10px] uppercase tracking-widest text-primary font-bold mb-2 block">Core Support</span>
+<h4 class="text-xl font-medium">Calibrated Botanical Latex</h4>
+</div>
+<span class="material-symbols-outlined text-stone">add</span>
+</div>
+<p class="mt-4 text-ink/60 font-poppins font-light text-sm max-w-md hidden group-hover:block">Sustainably tapped from Hevea brasiliensis trees, this responsive layer provides pressure relief without the 'sinking' feeling of synthetics.</p>
+</div>
+<!-- Coils Layer -->
+<div class="group relative bg-white border border-stone/20 p-8 rounded-sm hover:translate-y-[-8px] transition-all duration-500 cursor-pointer">
+<div class="flex justify-between items-center">
+<div>
+<span class="text-[10px] uppercase tracking-widest text-primary font-bold mb-2 block">Foundation</span>
+<h4 class="text-xl font-medium">Zoned Micro-Coil System</h4>
+</div>
+<span class="material-symbols-outlined text-stone">add</span>
+</div>
+<p class="mt-4 text-ink/60 font-poppins font-light text-sm max-w-md hidden group-hover:block">Thousands of individually wrapped recycled steel coils move independently to eliminate motion transfer and support spinal alignment.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. Footer CTA -->
+<footer class="py-40 linen-texture text-center border-t border-stone/20">
+<div class="max-w-2xl mx-auto px-6">
+<a class="group inline-block" href="#">
+<span class="font-jost text-xs uppercase tracking-[0.6em] text-ink/40 mb-8 block group-hover:text-primary transition-colors">Begin the Journey</span>
+<h2 class="font-jost font-light text-4xl md:text-5xl uppercase tracking-[0.2em] text-ink group-hover:opacity-70 transition-opacity">
+                    Explore the Sanctuary <span class="inline-block transform group-hover:translate-x-4 transition-transform">→</span>
+</h2>
+</a>
+<div class="mt-40 grid grid-cols-2 md:grid-cols-4 gap-8 text-left border-t border-stone/10 pt-12">
+<div>
+<h5 class="text-[10px] uppercase tracking-widest text-ink/40 mb-6">Inquiries</h5>
+<p class="text-xs font-poppins font-light">concierge@somasanctuary.com</p>
+</div>
+<div>
+<h5 class="text-[10px] uppercase tracking-widest text-ink/40 mb-6">Social</h5>
+<p class="text-xs font-poppins font-light">Instagram / Pinterest</p>
+</div>
+<div>
+<h5 class="text-[10px] uppercase tracking-widest text-ink/40 mb-6">Showroom</h5>
+<p class="text-xs font-poppins font-light">By Appointment Only</p>
+</div>
+<div>
+<h5 class="text-[10px] uppercase tracking-widest text-ink/40 mb-6">Legal</h5>
+<p class="text-xs font-poppins font-light">Privacy &amp; Terms</p>
+</div>
+</div>
+<p class="mt-20 text-[9px] uppercase tracking-[0.4em] text-ink/20">© 2024 Soma Sanctuary. All rights reserved.</p>
+</div>
+</footer>
+</body></html>
