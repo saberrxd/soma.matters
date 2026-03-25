@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Razorpay Checkout</title>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Razorpay typically uses the merchant's theme color in the header, or a default blue */
+            --brand: #1E2D28;
+            /* Using SOMA's forest green */
+            --brand-light: rgba(30, 45, 40, 0.1);
+            --bg: #F8F9FA;
+            --text-dark: #121212;
+            --text-light: #526678;
+            --border: #DEE2E6;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: rgba(0, 0, 0, 0.4);
+            /* Dark overlay pretending it's a modal on desktop */
+            font-family: 'Jost', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--text-dark);
+        }
+
+        .checkout-container {
+            width: 100%;
+            max-width: 420px;
+            background-color: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            display: flex;
+            flex-direction: column;
+            height: 90vh;
+            max-height: 650px;
+            position: relative;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* ----- HEADER ----- */
+        .rzp-header {
+            background-color: var(--brand);
+            color: #fff;
+            padding: 24px;
+            position: relative;
+        }
+
+        .rzp-header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+
+        .rzp-logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .rzp-logo-circle {
+            width: 48px;
+            height: 48px;
+            background-color: #fff;
+            color: var(--brand);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 700;
+            font-family: serif;
+        }
+
+        .rzp-merchant-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .rzp-merchant-name {
+            font-size: 16px;
+            font-weight: 500;
+            line-height: 1.2;
+        }
+
+        .rzp-test-mode {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 2px 6px;
+            border-radius: 4px;
+            align-self: flex-start;
+            margin-top: 4px;
+            font-weight: 600;
+        }
+
+        .rzp-close {
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 28px;
+            cursor: pointer;
+            padding: 0;
+            line-height: 1;
+        }
+
+        .rzp-close:hover {
+            color: #fff;
+        }
+
+        .rzp-amount-area {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .rzp-amount-label {
+            font-size: 13px;
+            opacity: 0.8;
+            margin-bottom: 4px;
+        }
+
+        .rzp-amount-value {
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        /* ----- CONTENT ----- */
+        .rzp-content {
+            flex: 1;
+            background-color: var(--bg);
+            overflow-y: auto;
+            position: relative;
+        }
+
+        /* Contact Section */
+        .rzp-section {
+            background: #fff;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .rzp-contact-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .rzp-section-title {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .rzp-edit-link {
+            color: #528ff0;
+            /* Standard blue link */
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .rzp-contact-info {
+            font-size: 14px;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Payment Options */
+        .rzp-methods-header {
+            padding: 16px 20px 8px;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .rzp-method-list {
+            background: #fff;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .rzp-method-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .rzp-method-item:last-child {
+            border-bottom: none;
+        }
+
+        .rzp-method-item:hover {
+            background-color: #fcfcfc;
+        }
+
+        .rzp-method-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .rzp-method-icon {
+            width: 32px;
+            height: 32px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+            color: var(--brand);
+            /* For placeholder SVG */
+        }
+
+        .rzp-method-icon svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .rzp-method-text {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .rzp-method-title {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .rzp-method-subtitle {
+            font-size: 12px;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .rzp-method-chevron {
+            color: #AEB5BC;
+        }
+
+        /* Offers Banner */
+        .rzp-offers {
+            margin: 16px 20px;
+            padding: 12px 16px;
+            background-color: rgba(60, 172, 114, 0.1);
+            /* Subtle green */
+            border: 1px dashed #3CAC72;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .rzp-offers svg {
+            color: #3CAC72;
+            width: 20px;
+            height: 20px;
+        }
+
+        .rzp-offers-text {
+            font-size: 13px;
+            color: #3CAC72;
+            font-weight: 500;
+        }
+
+        /* ----- FOOTER ----- */
+        .rzp-footer {
+            background-color: #fff;
+            padding: 12px 20px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 11px;
+            color: #8C99A6;
+            font-weight: 500;
+        }
+
+        .rzp-footer svg {
+            width: 14px;
+            height: 14px;
+            opacity: 0.6;
+            margin-right: 4px;
+        }
+
+        .rzp-logo-text {
+            color: #0E62DF;
+            /* Razorpay Logo Blue */
+            font-weight: 700;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Active State / Processing */
+        .rzp-processing {
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.9);
+            z-index: 100;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(2px);
+        }
+
+        .rzp-processing.active {
+            display: flex;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--border);
+            border-top-color: var(--brand);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-bottom: 16px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .rzp-proc-text {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        /* Success State */
+        .rzp-success-check {
+            width: 60px;
+            height: 60px;
+            background-color: #3CAC72;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .rzp-success-check svg {
+            width: 32px;
+            height: 32px;
+            stroke: white;
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none;
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* Responsive max-width adjustments */
+        @media (max-width: 480px) {
+            .checkout-container {
+                max-width: 100%;
+                height: 100vh;
+                max-height: 100vh;
+                border-radius: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="checkout-container">
+        <!-- Header -->
+        <div class="rzp-header">
+            <div class="rzp-header-top">
+                <div class="rzp-logo-area">
+                    <div class="rzp-logo-circle">S</div>
+                    <div class="rzp-merchant-info">
+                        <span class="rzp-merchant-name">SOMA Mattress</span>
+                        <span class="rzp-test-mode">Test Mode</span>
+                    </div>
+                </div>
+                <button class="rzp-close" onclick="window.history.back()">×</button>
+            </div>
+            <div class="rzp-amount-area">
+                <div style="display: flex; flex-direction: column;">
+                    <span class="rzp-amount-label">Amount to Pay</span>
+                    <span class="rzp-amount-value">₹ 40,000.00</span>
+                </div>
+                <a href="#"
+                    style="color: #fff; opacity: 0.8; text-decoration: underline; font-size: 12px; margin-bottom: 8px;">View
+                    Details</a>
+            </div>
+        </div>
+
+        <div class="rzp-content">
+            <!-- Contact -->
+            <div class="rzp-section">
+                <div class="rzp-contact-header">
+                    <span class="rzp-section-title">Contact details</span>
+                    <a href="#" class="rzp-edit-link">Edit</a>
+                </div>
+                <!-- Simulating filled data -->
+                <div class="rzp-contact-info" style="margin-bottom: 8px;">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"
+                        stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-light)">
+                        <path
+                            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                        </path>
+                    </svg>
+                    +91 98765 43210
+                </div>
+                <div class="rzp-contact-info">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"
+                        stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-light)">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                    customer@somamattress.com
+                </div>
+            </div>
+
+            <!-- Offers Banner -->
+            <div class="rzp-offers">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                    <line x1="7" y1="7" x2="7.01" y2="7"></line>
+                </svg>
+                <span class="rzp-offers-text">Bank offers available. View all</span>
+            </div>
+
+            <!-- Payment Methods -->
+            <div class="rzp-methods-header">Payment Options</div>
+
+            <div class="rzp-method-list">
+
+                <!-- UPI -->
+                <div class="rzp-method-item" onclick="triggerPayment()">
+                    <div class="rzp-method-left">
+                        <div class="rzp-method-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                            </svg>
+                        </div>
+                        <div class="rzp-method-text">
+                            <span class="rzp-method-title">UPI / QR</span>
+                            <span class="rzp-method-subtitle">Google Pay, PhonePe, Paytm & more</span>
+                        </div>
+                    </div>
+                    <svg class="rzp-method-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </div>
+
+                <!-- Cards -->
+                <div class="rzp-method-item" onclick="triggerPayment()">
+                    <div class="rzp-method-left">
+                        <div class="rzp-method-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                                <line x1="1" y1="10" x2="23" y2="10"></line>
+                            </svg>
+                        </div>
+                        <div class="rzp-method-text">
+                            <span class="rzp-method-title">Cards</span>
+                            <span class="rzp-method-subtitle">Visa, MasterCard, RuPay & More <span
+                                    style="background:#FFEBE5;color:#D84A28;padding:2px 4px;font-size:9px;border-radius:2px;font-weight:600;margin-left:4px">OFFERS</span></span>
+                        </div>
+                    </div>
+                    <svg class="rzp-method-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </div>
+
+                <!-- Netbanking -->
+                <div class="rzp-method-item" onclick="triggerPayment()">
+                    <div class="rzp-method-left">
+                        <div class="rzp-method-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                                <line x1="8" y1="21" x2="16" y2="21"></line>
+                                <line x1="12" y1="17" x2="12" y2="21"></line>
+                            </svg>
+                        </div>
+                        <div class="rzp-method-text">
+                            <span class="rzp-method-title">Netbanking</span>
+                            <span class="rzp-method-subtitle">All Indian banks</span>
+                        </div>
+                    </div>
+                    <svg class="rzp-method-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </div>
+
+                <!-- EMI -->
+                <div class="rzp-method-item" onclick="triggerPayment()">
+                    <div class="rzp-method-left">
+                        <div class="rzp-method-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                            </svg>
+                        </div>
+                        <div class="rzp-method-text">
+                            <span class="rzp-method-title">EMI</span>
+                            <span class="rzp-method-subtitle">Credit/Debit Card EMI</span>
+                        </div>
+                    </div>
+                    <svg class="rzp-method-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </div>
+
+                <!-- Wallets -->
+                <div class="rzp-method-item" onclick="triggerPayment()">
+                    <div class="rzp-method-left">
+                        <div class="rzp-method-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5z">
+                                </path>
+                                <path d="M16 12h5"></path>
+                                <path d="M19 12a2 2 0 0 1-2-2"></path>
+                                <path d="M19 16a2 2 0 0 0-2-2"></path>
+                                <circle cx="15" cy="12" r="1"></circle>
+                            </svg>
+                        </div>
+                        <div class="rzp-method-text">
+                            <span class="rzp-method-title">Wallets</span>
+                            <span class="rzp-method-subtitle">Amazon Pay, PhonePe & More</span>
+                        </div>
+                    </div>
+                    <svg class="rzp-method-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </div>
+
+            </div>
+
+            <div style="height: 40px;"></div>
+        </div>
+
+        <!-- Preloader / Success State -->
+        <div class="rzp-processing" id="processor">
+            <div id="loader" style="display: flex; flex-direction: column; align-items: center;">
+                <div class="spinner"></div>
+                <div class="rzp-proc-text">Processing Payment...</div>
+                <div style="font-size: 12px; color: var(--text-light); margin-top: 8px;">Please do not refresh the page
+                </div>
+            </div>
+
+            <div id="success" style="display: none; flex-direction: column; align-items: center;">
+                <div class="rzp-success-check">
+                    <svg viewBox="0 0 24 24">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                </div>
+                <div class="rzp-proc-text" style="font-size: 18px; margin-bottom: 4px;">Payment Successful</div>
+                <div style="font-size: 13px; color: var(--text-light); margin-bottom: 24px;">Redirecting back to SOMA
+                    Mattress...</div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="rzp-footer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            Secured by
+            <div class="rzp-logo-text">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" stroke="none"
+                    style="margin-right:2px;opacity:1">
+                    <path
+                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z">
+                    </path>
+                </svg>
+                Razorpay
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function triggerPayment() {
+            const processor = document.getElementById('processor');
+            const loader = document.getElementById('loader');
+            const success = document.getElementById('success');
+
+            processor.classList.add('active');
+
+            // Simulate processing 2.5 seconds
+            setTimeout(() => {
+                loader.style.display = 'none';
+                success.style.display = 'flex';
+
+                // Simulate redirect after success
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1500);
+            }, 2500);
+        }
+    </script>
+</body>
+
+</html>
